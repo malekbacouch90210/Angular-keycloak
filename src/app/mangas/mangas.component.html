@@ -1,0 +1,43 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        @if (mangas.length) {
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th>Nom</th>
+              <th>Prix</th>
+              <th>Date Création</th>
+              <th>Demographie</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+        }
+        <tbody>
+          @for (manga of mangas; track manga.idManga) {
+            <tr>
+              <td>{{ manga.idManga }}</td>
+              <td>{{ manga.nomManga }}</td>
+              <td>{{ manga.prixManga }}</td>
+              <td>{{ manga.dateCreation | date:'dd/MM/yyyy' }}</td>
+              <td>{{ manga.demographie?.nomDem}}</td>
+              @if(authService.isAdmin()) {
+              <td>
+                <a class="btn btn-danger btn-sm" (click)="supprimerManga(manga)">Supprimer</a>
+              </td>
+              <td>
+                <a class="btn btn-success" [routerLink]="['/updateManga',manga.idManga]">Modifier</a>
+              </td>
+            }
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5"><h1>Aucun manga trouvé !</h1></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

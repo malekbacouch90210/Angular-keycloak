@@ -1,0 +1,31 @@
+<div>
+  <form>
+    <div [hidden]="ajout" class="mb-3">
+      <label>ID Démographie</label>
+      <input
+        type="text"
+        class="form-control w-25"
+        [(ngModel)]="demographie.idDem"
+        name="idDem"
+        readonly
+      />
+    </div>
+    <div class="mb-3">
+      <label>Nom Démographie</label>
+      <input
+        type="text"
+        class="form-control w-25"
+        [(ngModel)]="demographie.nomDem"
+        name="nomDem"
+      />
+    </div>
+    <button
+      type="submit"
+      [disabled]="!demographie.nomDem"
+      class="btn btn-success"
+      (click)="saveDemographie()"
+    >
+      {{ ajout ? 'Ajouter' : 'Modifier' }}
+    </button>
+  </form>
+</div>

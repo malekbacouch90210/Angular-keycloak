@@ -1,0 +1,46 @@
+<div class="container">
+  <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+    <label>Démographies</label>
+    <select class="form-control form-control-lg" id="idDem" name="idDem" [(ngModel)]="idDemographie" (change)="onChange()">
+      @for (dem of demographies; track dem.idDem) {
+        <option [value]="dem.idDem">{{ dem.nomDem }}</option>
+      }
+    </select>
+  </div>
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <tr>
+          <th>Id</th>
+          <th>Nom</th>
+          <th>Prix</th>
+          <th>Date Création</th>
+          <th>Démographie</th>
+        </tr>
+        @for (manga of mangas; track manga.idManga) {
+          <tbody>
+            <tr>
+              <td>{{ manga.idManga }}</td>
+              <td>{{ manga.nomManga }}</td>
+              <td>{{ manga.prixManga }}</td>
+              <td>{{ manga.dateCreation | date:'dd/MM/yyyy' }}</td>
+              @if (manga.demographie) {
+                <td>{{ manga.demographie.nomDem }}</td>
+              } @else {
+                <td>PAS DE DÉMOGRAPHIE</td>
+              }
+              <!--
+              <td><a class="btn btn-danger" (click)="supprimerManga(manga)">Supprimer</a></td>
+              <td><a class="btn btn-success" [routerLink]="['/updateManga', manga.idManga]">Modifier</a></td>
+              -->
+            </tr>
+          </tbody>
+        } @empty {
+          <tr>
+            <td colspan="5"><h1>Aucun manga trouvé !</h1></td>
+          </tr>
+        }
+      </table>
+    </div>
+  </div>
+</div>

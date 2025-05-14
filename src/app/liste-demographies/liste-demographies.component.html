@@ -1,0 +1,39 @@
+<div class="container">
+  <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+    <app-update-demographie
+      [demographie]="updatedDem"
+      (demographieUpdated)="demographieUpdated($event)"
+      [ajout]="ajout"
+    ></app-update-demographie>
+  </div>
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (dem of demographies; track dem.idDem) {
+            <tr>
+              <td>{{ dem.idDem }}</td>
+              <td>{{ dem.nomDem }}</td>
+              <td>
+                <button class="btn btn-primary btn-sm" (click)="updateDem(dem)">
+                  Editer
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3"><h1>Aucune démographie trouvée !</h1></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

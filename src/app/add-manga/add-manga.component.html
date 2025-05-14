@@ -1,0 +1,35 @@
+<div class="container">
+  <div>
+    <h2>Ajouter un Manga :</h2>
+  </div>
+  <form (ngSubmit)="addManga()">
+    <div hidden class="col-sm-2 col-md-2 col-lg-2">
+      <label for="idManga">ID Manga</label>
+      <input type="text" id="idManga" [(ngModel)]="newManga.idManga" name="idManga" class="form-control" />
+    </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label for="nomManga">Nom Manga</label>
+      <input type="text" id="nomManga" [(ngModel)]="newManga.nomManga" name="nomManga" class="form-control" />
+    </div>
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label for="prixManga">Prix Manga</label>
+      <input type="number" id="prixManga" [(ngModel)]="newManga.prixManga" name="prixManga" class="form-control" />
+    </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label for="dateCreation">Date création</label>
+      <input type="date" id="dateCreation" [(ngModel)]="newManga.dateCreation" name="dateCreation"
+        class="form-control" />
+    </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label for="idDem">Démographie</label>
+      <select class="form-control form-control-lg" id="idDem" name="idDem" [(ngModel)]="idDem">
+        @for (dem of demographies; track dem.idDem) {
+        <option [value]="dem.idDem">{{ dem.nomDem }}</option>
+        }
+      </select>
+    </div>
+    <div class="mt-2">
+      <button type="submit" class="btn btn-success">Ajouter</button>
+    </div>
+  </form>
+</div>

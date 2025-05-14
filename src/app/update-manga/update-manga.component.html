@@ -1,0 +1,61 @@
+<div class="container">
+  <div>
+    <h2>Modifier un Manga :</h2>
+  </div>
+  <form (ngSubmit)="updateManga()">
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label for="idManga">ID Manga</label>
+      <input
+        type="text"
+        id="idManga"
+        [(ngModel)]="currentManga.idManga"
+        name="idManga"
+        class="form-control"
+        readonly
+      />
+    </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label for="nomManga">Nom Manga</label>
+      <input
+        type="text"
+        id="nomManga"
+        [(ngModel)]="currentManga.nomManga"
+        name="nomManga"
+        class="form-control"
+      />
+    </div>
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label for="prixManga">Prix Manga</label>
+      <input
+        type="number"
+        id="prixManga"
+        [(ngModel)]="currentManga.prixManga"
+        name="prixManga"
+        class="form-control"
+      />
+    </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label for="dateCreation">Date création</label>
+      <input
+        type="date"
+        id="dateCreation"
+        [ngModel]="currentManga.dateCreation | date: 'yyyy-MM-dd'"
+        (ngModelChange)="currentManga.dateCreation = $event"
+        name="dateCreation"
+        class="form-control"
+      />
+    </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label for="idDem">Démographie</label>
+      <select class="form-control form-control-lg" id="idDem" name="idDem" [(ngModel)]="updatedDemId">
+        @for(dem of demographies; track dem.idDem) { 
+            <option [value]="dem.idDem"> {{dem.nomDem}} </option> 
+        }
+        
+        </select>
+    </div>
+    <div class="mt-2">
+      <button type="submit" class="btn btn-success">Modifier</button>
+    </div>
+  </form>
+</div>
