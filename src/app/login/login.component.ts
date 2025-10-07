@@ -1,29 +1,35 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { User } from '../model/user.model';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule,RouterLink],
   templateUrl: './login.component.html',
   styles: ['']
 })
 export class LoginComponent {
   user = new User();
-  erreur = 0;
+  err:number = 0;
+  message : string = "login ou mot de passe erronés..";
 
   constructor(private authService: AuthService, private router: Router) {}
 
-  onLoggedin(): void {
-    console.log(this.user);
-    const isValidUser: boolean = this.authService.signIn(this.user);
-    if (isValidUser) {
-      this.router.navigate(['/mangas']);
-    } else {
-      this.erreur = 1;
-    }
+  onloggedin(): void {
+    this.authService.login(this.user).subscribe({ 
+      next: (data) => { 
+        let jwToken = data.headers.get('Authorization')!; 
+        this.authService.saveToken(jwToken); 
+        this.router.navigate(['/mangas']); 
+      }, 
+      error: (err: any) => { 
+        this.err = 1;
+        if (err.error.errorCause=='disabled') 
+          this.message="Utilisateur désactivé, Veuillez contacter votre Administrateur";
+      } 
+    });
   }
 }

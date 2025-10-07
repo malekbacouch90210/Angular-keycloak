@@ -16,10 +16,11 @@
             Mangas
           </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            @if (authService.isAdmin()) {
+
+            <!-- @if (authService.isAdmin()) {
             <li><a class="dropdown-item" routerLink="/add-manga">Ajouter</a></li>
-            }
-            <li><a class="dropdown-item" href="#">Lister</a></li>
+            } -->
+            <li><a class="dropdown-item" routerLink="/mangas"  *kaHasRoles="['ADMIN']; checkRealm:true ">Lister</a></li>
             <li> <a class="dropdown-item" routerLink="/rechercheParDemographie">Recherche Par Demographie</a></li>
             <li><a class="dropdown-item" routerLink="/rechercheParNom">Recherche Par Nom</a></li>
             <a class="dropdown-item" routerLink="/listedemographies">Gestion des Demographies</a>
@@ -27,15 +28,18 @@
         </li>
       </ul>
       <ul class="navbar-nav ms-auto m-2">
+        
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false"> [{{authService.loggedUser}}] </a>
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Connexion
+          </a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-            @if (!authService.isLoggedIn) {
-            <li><a class="dropdown-item" routerLink="/login">Login</a></li>
+            <li> <a routerLink="/profile" class="nav-link dropdown-toggle">MyProfile</a> </li>
+            @if (!authenticated) {
+              <button class="action-item" (click)="login()">Login</button>
             } @else {
-            <li><a class="dropdown-item" (click)="onLogout()">Logout</a></li>
+              <button class="action-item" (click)="logout()">Logout</button>
             }
-            <li><a class="dropdown-item" href="#">Profile</a></li>
           </ul>
         </li>
       </ul>

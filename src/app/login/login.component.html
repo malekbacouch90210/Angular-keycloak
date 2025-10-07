@@ -1,11 +1,10 @@
 <div class="container mt-5">
   <div class="row justify-content-md-center">
     <div class="col-md-4">
-      @if (erreur == 1) {
-        <div class="alert alert-danger">
-          <strong>Login ou mot de passe erronés.</strong>
-        </div>
-      }
+      @if(err==1) { 
+        <div class="alert alert-danger" > 
+          <strong>{{message}}</strong> 
+        </div> }
     </div>
   </div>
   <div class="row justify-content-md-center">
@@ -19,8 +18,9 @@
           <label>Mot de passe :</label>
           <input type="password" name="password" class="form-control" [(ngModel)]="user.password">
         </div>
+        <p>Vous n'avez pas un compte? <a routerLink="/register" mb-4 >S'inscrire </a></p>
         <div class="row justify-content-md-center">
-          <button type="button" (click)="onLoggedin()" class="btn btn-lg btn-primary mt-3">Connexion</button>
+          <button type="button" (click)="onloggedin()" class="btn btn-lg btn-primary mt-3">Connexion</button>
         </div>
       </form>
     </div>

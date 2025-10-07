@@ -8,6 +8,7 @@ import { AuthService } from '../services/auth.service';
 
 
 
+
 @Component({
   selector: 'app-mangas',
   standalone : true,
@@ -20,10 +21,7 @@ export class MangasComponent implements OnInit {
   constructor(private mangaService: MangaService , public authService: AuthService) {}
 
   ngOnInit() : void {
-    this.mangaService.listeMangas().subscribe(mans => { 
-      console.log(mans); 
-      this.mangas = mans; 
-    });
+    this.chargerMangas();
   }
 
   chargerMangas(){ 
